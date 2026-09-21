@@ -1,15 +1,17 @@
 # Сайт «Утренние привычки» (morninghabits.ru)
 
 Статический сайт из трёх страниц: обычные HTML и CSS, без фреймворков и без JavaScript,
-без внешних запросов (шрифты системные, ни аналитики, ни сторонних скриптов).
+без внешних запросов (шрифт Manrope лежит рядом, в `fonts/`; ни аналитики, ни сторонних скриптов).
 
 | Файл | Адрес | Что это |
 |---|---|---|
 | `index.html` | `/` | главная (лендинг, кнопка «Начать в Telegram») |
 | `oferta.html` | `/oferta` | публичная оферта |
 | `privacy.html` | `/privacy` | политика конфиденциальности |
-| `style.css` | — | общие стили (палитра как в Mini App: `#e8f0fe`, `#f5a623`, `#1b2436`) |
-| `favicon.svg` | — | иконка |
+| `style.css` | — | общие стили (кремовый фон, тёмно-зелёные заголовки, коралловая кнопка; дизайн по макетам) |
+| `img/` | — | иллюстрации (`hero-mom-child.png`, `step-1..4-*.png`, `price-deco.png`) |
+| `fonts/` | — | шрифт Manrope (woff2: cyrillic, latin, latin-ext), подключён в `style.css` |
+| `favicon.svg` | — | иконка (солнышко, то же, что логотип в шапке) |
 | `serve.mjs` | — | мини-сервер для просмотра на своём компьютере |
 | `check.mjs` | — | проверка: не осталось ли заглушек `[…]` |
 
@@ -76,7 +78,7 @@ node check.mjs
 
 1. DNS (Timeweb): A-записи `@` и `www` → IP сервера (`201.51.16.201`).
 2. Файлы сайта лежат на сервере в `~/vds-deploy/site` (только `index.html`, `oferta.html`,
-   `privacy.html`, `style.css`, `favicon.svg`), папка примонтирована в контейнер Caddy
+   `privacy.html`, `style.css`, `favicon.svg` и папки `img/`, `fonts/`), папка примонтирована в контейнер Caddy
    (`./site:/srv/site:ro` в `docker-compose.yml`).
 3. Блоки в `~/vds-deploy/Caddyfile` (резервные копии прежних конфигов рядом:
    `*.bak-2026-09-21`):
@@ -106,7 +108,11 @@ www.morninghabits.ru {
 
 ```
 scp index.html oferta.html privacy.html style.css favicon.svg root@201.51.16.201:/root/vds-deploy/site/
+scp -r img fonts root@201.51.16.201:/root/vds-deploy/site/
 ```
+
+Первый раз после редизайна (21–22 сентября 2026 г.) нужны оба `scp`: появились `img/` и `fonts/`.
+Если менялся только текст или `style.css`, хватит первого.
 
 3. Проверить в браузере `https://morninghabits.ru`, `/oferta`, `/privacy`.
 4. Если менялась политика: новая дата «Редакция от …» на странице **и** `PRIVACY_POLICY_VERSION`
