@@ -1,6 +1,6 @@
 // Мини-сервер для просмотра сайта на своём компьютере: node serve.mjs  (порт 8080, или PORT=...)
 // Повторяет правила Caddy на сервере: try_files {path} {path}.html — поэтому /oferta открывает oferta.html.
-// Отдаёт только файлы сайта (html, css, svg, txt, png, ico), служебные файлы репозитория не отдаёт.
+// Отдаёт только файлы сайта (html, css, svg, txt, png, woff2, ico), служебные файлы репозитория не отдаёт.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -15,6 +15,7 @@ const types = {
   ".svg": "image/svg+xml",
   ".txt": "text/plain; charset=utf-8",
   ".png": "image/png",
+  ".woff2": "font/woff2",
   ".ico": "image/x-icon",
 };
 
