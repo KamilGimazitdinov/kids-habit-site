@@ -474,6 +474,16 @@ h2 {
   mask-image: linear-gradient(to right, transparent 0, #000 22%);
 }
 
+/* Кнопка внутри карточки цены: тот же стиль, что «Начать в Telegram», но во всю ширину
+   карточки и с центрированным содержимым (fixed width/padding-left от .cta тут не годятся). */
+.cta--price {
+  width: 100%;
+  margin-top: 16px;
+  padding-left: 0;
+  justify-content: center;
+  gap: 10px;
+}
+
 /* --- Подвал --- */
 
 .footer {
@@ -725,6 +735,13 @@ h2 {
   .cta__icon {
     width: 20px;
     height: 20px;
+  }
+
+  .cta--price {
+    width: 100%;
+    margin-top: 10px;
+    padding-left: 0;
+    gap: 8px;
   }
 
   /* картинка сразу под кнопкой: как на макете, кадр на всю ширину, верх мягко растворяется, низ скруглён */
