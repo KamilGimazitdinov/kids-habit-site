@@ -257,7 +257,9 @@
       knob.style.left = checkOn ? "23px" : "3px";
       confirmBtn.hidden = !checkOn;
       doneBanner.hidden = checkOn;
-      confirmBtn.textContent = confirmed ? "Подтверждено ✓ Награда разблокирована" : "Подтвердить всё";
+      var isNarrow = window.matchMedia && window.matchMedia("(max-width: 420px)").matches;
+      var confirmedLabel = isNarrow ? "Подтверждено ✓" : "Подтверждено ✓ Награда разблокирована";
+      confirmBtn.textContent = confirmed ? confirmedLabel : "Подтвердить всё";
       confirmBtn.style.background = confirmed ? "#9FD49A" : "#FFC53D";
     }
 

@@ -481,6 +481,26 @@ h3 {
   text-underline-offset: 3px;
 }
 
+/* Ссылка на веб-версию MAX — повторяется под каждой кнопкой «Открыть в MAX»
+   (hero-подсказка, .price2, финальный CTA), т.к. max:// без установленного
+   приложения на iPhone выдаёт ошибку. */
+.max-web-hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.max-web-hint a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.max-web-hint--light {
+  color: rgba(253, 250, 243, 0.65);
+}
+
 /* --- Демо-телефон --- */
 /* Точная копия экрана ритуала: размеры и цвета сверены построчно с
    site-redesign/reference/landing-design.dc.html (блок PHONE DEMO) и
@@ -1218,6 +1238,8 @@ h3 {
 
 .parents2__panel {
   flex: 1 1 400px;
+  min-width: 0;
+  max-width: 100%;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 28px;
@@ -1314,6 +1336,12 @@ h3 {
   width: 100%;
   background: var(--yellow);
   color: #1b1530;
+}
+
+[data-week-panel-confirm] {
+  white-space: normal;
+  max-width: 100%;
+  text-align: center;
 }
 
 .parents2__done {
@@ -1969,6 +1997,14 @@ h3 {
     grid-template-columns: 1fr;
   }
 
+  .parents2__grid {
+    grid-template-columns: 48px repeat(7, 1fr);
+  }
+
+  .parents2__grid span {
+    font-size: 12px;
+  }
+
   .navpill {
     padding: 8px 8px 8px 10px;
   }
@@ -2246,6 +2282,10 @@ h3 {
 }
 
 .footer__max {
+  display: inline-flex;
+  align-items: center;
+  height: 17px;
+  line-height: 17px;
   font-size: 12.5px;
   font-weight: 700;
   color: #6d8177;
