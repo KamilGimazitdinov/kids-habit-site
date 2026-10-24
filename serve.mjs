@@ -12,9 +12,16 @@ const port = Number(process.env.PORT) || 8080;
 const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
   ".svg": "image/svg+xml",
   ".txt": "text/plain; charset=utf-8",
   ".png": "image/png",
+  ".webp": "image/webp",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".mp4": "video/mp4",
+  ".mp3": "audio/mpeg",
+  ".pdf": "application/pdf",
   ".woff2": "font/woff2",
   ".ico": "image/x-icon",
 };

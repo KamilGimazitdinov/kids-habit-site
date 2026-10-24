@@ -9,7 +9,11 @@
 | `oferta.html` | `/oferta` | публичная оферта |
 | `privacy.html` | `/privacy` | политика конфиденциальности |
 | `style.css` | — | общие стили (кремовый фон, тёмно-зелёные заголовки, коралловая кнопка; дизайн по макетам) |
-| `img/` | — | иллюстрации (`hero-mom-child.png`, `step-1..4-*.png`, `price-deco.png`) |
+| `script.js` | — | демо-телефон, переключатель героинь, FAQ-аккордеон, проявление блоков при скролле — чистый vanilla JS |
+| `img/` | — | иллюстрации и постеры видео (герои, демо-телефон; старые `hero-mom-child.png`, `step-1..4-*.png`, `price-deco.png` оставлены неиспользуемыми) |
+| `video/` | — | ролики демо-телефона и блока «Герои» (автоплей, lazy-load через `data-lazy-video`) |
+| `sounds/` | — | звук кнопки «Ещё нет» в демо-телефоне (`clock_boy.mp3`) |
+| `guides/` | — | 8 бонусных PDF-гайдов для подписчиков (`01-utro.pdf` … `08-net.pdf`); на странице упоминаются как список тегов, без прямых ссылок |
 | `fonts/` | — | шрифт Manrope (woff2: cyrillic, latin, latin-ext), подключён в `style.css` |
 | `favicon.svg` | — | иконка (солнышко, то же, что логотип в шапке) |
 | `serve.mjs` | — | мини-сервер для просмотра на своём компьютере |
@@ -77,9 +81,10 @@ node check.mjs
 выпускает и продлевает сам Caddy.
 
 1. DNS (Timeweb): A-записи `@` и `www` → IP сервера (`201.51.16.201`).
-2. Файлы сайта лежат на сервере в `~/vds-deploy/site` (только `index.html`, `oferta.html`,
-   `privacy.html`, `style.css`, `favicon.svg` и папки `img/`, `fonts/`), папка примонтирована в контейнер Caddy
-   (`./site:/srv/site:ro` в `docker-compose.yml`).
+2. Файлы сайта лежат на сервере в `~/vds-deploy/site` (`index.html`, `oferta.html`,
+   `privacy.html`, `style.css`, `script.js`, `favicon.svg` и папки `img/`, `fonts/`, `video/`,
+   `sounds/`, `guides/`; `serve.mjs`/`check.mjs` — только для локальной проверки, на сервер не
+   копируются), папка примонтирована в контейнер Caddy (`./site:/srv/site:ro` в `docker-compose.yml`).
 3. Блоки в `~/vds-deploy/Caddyfile` (резервные копии прежних конфигов рядом:
    `*.bak-2026-09-21`):
 
@@ -103,19 +108,28 @@ www.morninghabits.ru {
 ## Как обновить сайт
 
 1. Поправить страницы в этом репозитории, проверить: `node check.mjs` и `node serve.mjs`.
-2. Скопировать изменившиеся файлы на сервер, перезапуск не нужен (Caddy отдаёт файлы из папки
-   как есть):
+
+2. Резервная копия текущей версии на сервере — **на сервере `root@201.51.16.201`**
+   (эту одну команду можно запустить и с ПК, она сама зайдёт по SSH):
 
 ```
-scp index.html oferta.html privacy.html style.css favicon.svg root@201.51.16.201:/root/vds-deploy/site/
-scp -r img fonts root@201.51.16.201:/root/vds-deploy/site/
+ssh root@201.51.16.201 "cp -r /root/vds-deploy/site /root/site-backup-$(date +%Y-%m-%d)"
 ```
 
-Первый раз после редизайна (21–22 сентября 2026 г.) нужны оба `scp`: появились `img/` и `fonts/`.
-Если менялся только текст или `style.css`, хватит первого.
+3. Скопировать изменившиеся файлы на сервер — **на ПК**, из папки `kids-habit-site`,
+   перезапуск Caddy не нужен (он отдаёт файлы из папки как есть; `serve.mjs`/`check.mjs` на
+   сервер не копируются — это только локальные инструменты):
 
-3. Проверить в браузере `https://morninghabits.ru`, `/oferta`, `/privacy`.
-4. Если менялась политика: новая дата «Редакция от …» на странице **и** `PRIVACY_POLICY_VERSION`
+```
+scp index.html oferta.html privacy.html style.css favicon.svg script.js root@201.51.16.201:/root/vds-deploy/site/
+scp -r img fonts video sounds guides root@201.51.16.201:/root/vds-deploy/site/
+```
+
+Если менялся только текст, `style.css` или `script.js`, хватит первой команды; папки нужно
+перезаливать целиком только когда в них что-то поменялось.
+
+4. Проверить в браузере `https://morninghabits.ru`, `/oferta`, `/privacy`.
+5. Если менялась политика: новая дата «Редакция от …» на странице **и** `PRIVACY_POLICY_VERSION`
    в бэкенде (иначе в БД будет записываться прежняя редакция).
 
 Условия и что нужно сделать после публикации (например, заменить раздел 5 политики после
